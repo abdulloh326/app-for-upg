@@ -1,6 +1,7 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Unbounded_500Medium, Unbounded_700Bold, useFonts } from "@expo-google-fonts/unbounded";
 import Constants from "expo-constants";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -17,7 +18,9 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { useT } from "../lib/i18n";
+import { useStore } from "../lib/store";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -70,6 +73,21 @@ export default function RootLayout() {
     document.documentElement.classList.toggle("dark", scheme === "dark");
   }, [scheme]);
 
+  // The person's own choice of appearance (dark unless they switch) wins over the phone's setting.
+  const theme = useStore((s) => s.theme);
+  useLayoutEffect(() => {
+    colorScheme.set(theme);
+  }, [theme]);
+  useFonts({ Unbounded_500Medium, Unbounded_700Bold });
+  const t = useT();
+  const colors = useThemeColors();
+  const header = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerBackButtonDisplayMode: "minimal",
+    headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+  } as const;
+
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
   if (!entranceReady) return null;
 
@@ -90,8 +108,15 @@ export default function RootLayout() {
                     screenOptions={{
                       headerShown: false,
                       ...platformStackOptions,
+                      contentStyle: { backgroundColor: colors.background },
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="product/[id]" />
+                    <Stack.Screen name="filters" options={{ ...header, presentation: "modal", title: t("filters") }} />
+                    <Stack.Screen name="checkout" options={{ ...header, title: t("checkout") }} />
+                    <Stack.Screen name="order/[id]" options={{ ...header, title: t("order") }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

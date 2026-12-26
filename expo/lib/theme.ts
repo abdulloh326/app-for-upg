@@ -2,6 +2,9 @@ import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
 import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-native";
 
+// For what a machine prints: spec readings, order numbers.
+export const mono = Platform.select({ ios: "Menlo", android: "monospace", default: "ui-monospace, Menlo, Consolas, monospace" });
+
 export { innerRadius, radius } from "./radius";
 
 // Spacing steps in pt; the same names as the Tailwind spacing tokens.
@@ -13,38 +16,49 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
+    background: "#f8fafc",
+    foreground: "#0f172a",
     card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    cardForeground: "#0f172a",
+    primary: "#c92a75",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#eef2f7",
+    secondaryForeground: "#0f172a",
+    muted: "#e9eef5",
+    mutedForeground: "#475569",
+    destructive: "#dc2626",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#e2e8f0",
+    input: "#e9eef5",
+    gold: "#856404",
+    success: "#15803d",
+    warning: "#b45309",
+    glow: "#fbe1ee",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#080b14",
+    foreground: "#f1f5f9",
+    card: "#111827",
+    cardForeground: "#f1f5f9",
+    primary: "#e83e8c",
+    primaryForeground: "#ffffff",
+    secondary: "#1a2233",
+    secondaryForeground: "#f1f5f9",
+    muted: "#1a2233",
+    mutedForeground: "#94a3b8",
+    destructive: "#ef4444",
+    destructiveForeground: "#ffffff",
+    border: "#243049",
+    input: "#1a2233",
+    gold: "#d4af37",
+    success: "#22c55e",
+    warning: "#f59e0b",
+    glow: "#2a0f26",
   },
 } as const;
+
+// UPG's idea: a component box under magenta LED light at night; the brand fill is the same in both appearances.
+export const brand = { fill: "#e83e8c", pressed: "#c92a75" } as const;
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
