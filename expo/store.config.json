@@ -1,0 +1,33 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "UPG: PC Builder",
+        "subtitle": "Shop parts, build and order",
+        "description": "UPG puts a custom build, a parts catalog and a simple checkout in one app.\n\nBrowse the catalog, narrow results with filters, and open any product to see its details. Add what you like to your cart and head to checkout when you are ready.\n\nUse the builder to put your selections together in one place. After you order, open your order page to check it again whenever you want.\n\nYour profile keeps your account details together, and notifications can keep you posted along the way.\n\nStart with the catalog, build your setup, and check out in a few taps.",
+        "keywords": [
+          "components",
+          "catalog",
+          "cart",
+          "filters",
+          "hardware",
+          "store",
+          "custom",
+          "computer",
+          "checkout"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "UPG: PC Builder",
+        "shortDescription": "Browse parts, assemble a custom build, fill your cart and check out.",
+        "fullDescription": "UPG brings a parts catalog, a build planner and a straightforward checkout together in one app.\n\nBrowse the catalog and open any product page to see its details. Filters help narrow the list so you can reach the items that suit your plan faster.\n\nThe builder tab lets you put your selections together in a single place. Once you are happy, send items to the cart, review them and move on to checkout.\n\nAfter placing an order, you can open its page to look over what you purchased. A personal profile tab keeps your account information handy, and notifications can keep you informed.\n\nWhat you can do:\n- Browse a catalog of computer components\n- Filter results to find the right items\n- View detailed product pages\n- Assemble a custom build in the builder\n- Manage your shopping cart\n- Check out and review your orders\n\nIf you like to shop for hardware and plan a setup in one place, this app keeps the whole process simple."
+      }
+    }
+  }
+}
